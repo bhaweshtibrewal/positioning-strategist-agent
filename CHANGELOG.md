@@ -1,0 +1,8 @@
+# Changelog
+
+All notable changes to Positioning Strategist Agent are listed here. Versions follow semantic versioning.
+
+## v0.1.0
+
+- First draft, scaffolded from the Xtarvrse Skills template.
+- Rebuilt the method as proof-led positioning: win file, trigger clusters, proof ledger, promise with a swap test, search shelf, explain depth, turn-away line, Proof Card, Reader Path and a pass or fail Proof Scorecard, with a new checker and tests.

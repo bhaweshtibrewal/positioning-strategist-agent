@@ -1,0 +1,16 @@
+{
+  "name": "positioning-strategist-agent",
+  "description": "Decides where a product stands before anyone writes a page, with proof-led positioning: a win file of recent deals, trigger clusters that pick who to sell to first by rule, a proof ledger graded Measured, Seen or Said, one promise in the buyer's own unit, the search shelf phrase, how much to explain, a turn-away line, a Proof Card, a Reader Path and a pass or fail scorecard. Use it to position or reposition a product, to pick who to sell to first and to settle a messy story.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/positioning-strategist-agent",
+  "repository": "https://github.com/bhaweshtibrewal/positioning-strategist-agent",
+  "license": "Apache-2.0",
+  "keywords": [
+    "marketing",
+    "agent skill",
+    "xtarvrse"
+  ]
+}

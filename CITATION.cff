@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Positioning Strategist Agent"
+abstract: "Positioning Strategist Agent is a free, open-source AI agent skill. It decides where a product stands before anyone writes a page, with proof-led positioning: recent deals, the trigger that made buyers move, graded proof, one promise and a Proof Card."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/positioning-strategist-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI positioning strategist for B2B products"
+  - "product positioning"
+  - "proof-led positioning"
+  - "proof card"
+  - "win and loss analysis"
+  - "trigger events"
+  - "reader path"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"
