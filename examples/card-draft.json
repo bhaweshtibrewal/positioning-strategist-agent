@@ -1,0 +1,135 @@
+{
+ "product": "Bookdock",
+ "deals": [
+  {
+   "id": "D1",
+   "outcome": "win",
+   "trigger": "A retailer started fining late deliveries",
+   "first_question": "Can drivers book their own slot?",
+   "old_routine": "Shared phone line and a whiteboard",
+   "signer": "Site lead",
+   "days_to_close": 19
+  },
+  {
+   "id": "D2",
+   "outcome": "win",
+   "trigger": "A retailer started fining late deliveries",
+   "first_question": "Can drivers book their own slot?",
+   "old_routine": "Shared phone line and a whiteboard",
+   "signer": "Site lead",
+   "days_to_close": 21
+  },
+  {
+   "id": "D3",
+   "outcome": "loss",
+   "trigger": "A retailer started fining late deliveries",
+   "first_question": "Can drivers book their own slot?",
+   "old_routine": "Booking sheet run by a yard team",
+   "signer": "Site lead",
+   "days_to_close": 30,
+   "loss_reason": "Has its own yard team"
+  },
+  {
+   "id": "D4",
+   "outcome": "win",
+   "trigger": "Opened a second site",
+   "first_question": "Can one person see both sites?",
+   "old_routine": "Two whiteboards and a group chat",
+   "signer": "Owner",
+   "days_to_close": 35
+  },
+  {
+   "id": "D5",
+   "outcome": "win",
+   "trigger": "A retailer started fining late deliveries",
+   "first_question": "Can drivers book their own slot?",
+   "old_routine": "Shared phone line and a whiteboard",
+   "signer": "Site lead",
+   "days_to_close": 23
+  }
+ ],
+ "clusters": [
+  {
+   "name": "Late fines",
+   "trigger": "a retailer starts fining late deliveries",
+   "first_question": "Can drivers book their own slot?",
+   "wins": 5,
+   "losses": 1,
+   "median_days": 21,
+   "reachable_accounts": 140,
+   "old_routine_cost": 4200
+  },
+  {
+   "name": "Second site",
+   "trigger": "a cold store opens a second site",
+   "first_question": "Can one person see both sites?",
+   "wins": 3,
+   "losses": 1,
+   "median_days": 38,
+   "reachable_accounts": 60,
+   "old_routine_cost": 2500
+  },
+  {
+   "name": "Spoiled load",
+   "trigger": "a load spoils while a truck waits",
+   "first_question": "Will it warn us before a reefer idles too long?",
+   "wins": 1,
+   "losses": 1,
+   "median_days": 15,
+   "reachable_accounts": 30,
+   "old_routine_cost": 9000
+  }
+ ],
+ "lead_cluster": "Late fines",
+ "claims": [
+  {
+   "text": "median truck wait fell from 74 to 18 minutes across 9 sites",
+   "grade": "measured",
+   "source": "Booking logs, 9 sites, 8 weeks"
+  },
+  {
+   "text": "drivers book a slot from a text link with no app",
+   "grade": "seen",
+   "source": "Pilot site visits"
+  },
+  {
+   "text": "our fines stopped",
+   "grade": "said",
+   "source": "One site lead on a call"
+  }
+ ],
+ "card": {
+  "trigger": "a retailer starts fining late deliveries",
+  "people": "site leads at cold stores with 2 to 6 doors",
+  "old_routine": "a shared phone line and a whiteboard by the door",
+  "promise": "cuts truck wait at the door to under 20 minutes within the first week for everyone",
+  "proof_grade": "said",
+  "shelf_phrase": "dock scheduling software",
+  "depth": "show",
+  "turn_away": "sites with their own yard team or more than 10 doors"
+ },
+ "promise_unit": "minutes",
+ "swap_test": {
+  "rival": true,
+  "old_routine": false
+ },
+ "proof": "median truck wait fell from 74 to 18 minutes across 9 sites",
+ "shelf": {
+  "sources": [
+   "site search logs",
+   "budget line on 3 buyer purchase orders",
+   "section name on two listing sites"
+  ],
+  "plain_noun_phrase": false
+ },
+ "depth_answers": {
+  "noticed_trigger": true,
+  "believes_tool": false,
+  "heard_of_us": false
+ },
+ "turn_away_from": [
+  "D3",
+  "D9"
+ ],
+ "statement": "Bookdock is the dock scheduling software that cuts truck wait at the door to under 20 minutes within the first week for site leads at cold stores with 2 to 6 doors right after a retailer starts fining late deliveries. Proof: median truck wait fell from 74 to 18 minutes across 9 sites. Not for sites with their own yard team or more than 10 doors."
+}

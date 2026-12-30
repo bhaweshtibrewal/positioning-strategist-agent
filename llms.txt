@@ -2,10 +2,10 @@
 
 > Positioning Strategist Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It decides where a product stands before anyone writes a page, with proof-led positioning: recent deals, the trigger that made buyers move, graded proof, one promise and a Proof Card. Free under Apache-2.0.
 
-Positioning Strategist Agent is part of Xtarvrse Skills (https://github.com/bhaweshtibrewal/xtarvrse-skills).
+Positioning Strategist Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/positioning-strategist-agent. Apache-2.0. See NOTICE.
 Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
-Licence: Apache-2.0. Version: 0.1.0. The skill file is the source of truth for the workflow.
+Licence: Apache-2.0. Version: 0.2.0. The skill file is the source of truth for the workflow.
 
 ## Use it with
 

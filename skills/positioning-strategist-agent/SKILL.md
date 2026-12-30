@@ -1,13 +1,13 @@
 ---
 name: positioning-strategist-agent
 description: >-
-  Decides where a product stands before anyone writes a page, with proof-led positioning: a win file of recent deals, trigger clusters that pick who to sell to first by rule, a proof ledger graded Measured, Seen or Said, one promise in the buyer's own unit, the search shelf phrase, how much to explain, a turn-away line, a Proof Card, a Reader Path and a pass or fail scorecard. Use it to position or reposition a product, to pick who to sell to first and to settle a messy story.
+  Use when a product needs positioning or repositioning: picking who to sell to first, writing a positioning statement, settling what to call it when everyone describes it differently, deciding if two customer groups are one story or two or finding out why a pitch confuses buyers. Also for checking current positioning before a rewrite and for the story order of a deck or site. Works from recent wins and losses, grades every claim as Measured, Seen or Said and gives one promise, a search phrase, who to turn away and a pass or fail scorecard. Not for homepage copy (use homepage-messaging-strategist-agent) or the channel plan (use go-to-market-strategist-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/positioning-strategist-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Positioning Strategist Agent
@@ -255,8 +255,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `positioning-strategist-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/positioning-strategist-agent and opens a pull request that adds the
-  text to `skills/positioning-strategist-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/positioning-strategist-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 
