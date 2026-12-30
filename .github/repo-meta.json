@@ -1,5 +1,5 @@
 {
-  "description": "Positioning Strategist Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It decides where a product stands before anyone writes a page, with proof-led positioning: recent deals, the trigger that made buyers move, graded proof, one promise and a Proof Card. Free under Apache-2.0.",
+  "description": "Positioning Strategist Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It decides where a product stands before anyone writes a page, with proof-led positioning: recent deals, the trigger that made buyers move, graded proof, one promise and a Proof Card. Apache-2.0.",
   "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
   "topics": [
     "positioning",
@@ -14,7 +14,7 @@
     "agent-skills",
     "claude-skills",
     "claude-code-skill",
-    "agents-md",
+    "open-source",
     "codex-skills",
     "chatgpt-skills",
     "gemini-skills",
