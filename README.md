@@ -19,7 +19,7 @@
 
 **Positioning Strategist Agent** is a free, open-source AI agent skill. It decides where a product stands before anyone writes a page, with proof-led positioning: a win file of recent deals, trigger clusters that pick who to sell to first by rule, a proof ledger graded Measured, Seen or Said, one promise in the buyer's own unit, the search shelf phrase, how much to explain, a turn-away line, a Proof Card, a Reader Path and a pass or fail scorecard. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 114 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.github.io/xtarvrse-skills/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew, led by Frontier Mode:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.github.io/xtarvrse-skills/)
 
 ## Quick install
 
@@ -32,7 +32,7 @@ and local agents are under [Use it with](#use-it-with). Every install route is u
 
 ## Use it over MCP
 
-Load this agent, or the whole crew of 114 AI agents, into any MCP client (Claude Code, Claude Desktop, Cursor, Codex,
+Load this agent, or the whole crew of 115 AI agents, into any MCP client (Claude Code, Claude Desktop, Cursor, Codex,
 Gemini CLI and more) with the free local MCP server [bhaweshtibrewal-crew](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew).
 It runs on your own machine and checks every file against the hub catalogue.
 
@@ -261,4 +261,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Positioning Strategist Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 114 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.github.io/xtarvrse-skills/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew, led by Frontier Mode:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.github.io/xtarvrse-skills/)
