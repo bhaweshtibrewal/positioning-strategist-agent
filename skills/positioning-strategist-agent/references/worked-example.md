@@ -55,11 +55,13 @@ Only the first two may appear in public.
 ## Step 4. Promise
 
 - Buyer's unit: minutes of truck wait at the door.
-- Promise: cuts truck wait at the door to under 20 minutes within the first week.
+- Promise: cuts truck wait at the door to under 20 minutes within eight weeks.
+- Where the time comes from: the logs cover 8 weeks, so the promise says eight weeks. "Within the first week" would need
+  a log of first weeks, and there is none.
 - Swap test with the old routine: "A whiteboard and a shared phone line cuts truck wait to under 20 minutes within
-  the first week." False. Keep.
-- Swap test with a rival: a large yard system needs a yard team and weeks of setup, so "within the first week" is
-  false for it at a 4-door site. Keep.
+  eight weeks." False. Keep.
+- Swap test with a rival: a large yard system needs a yard team to run it, and a 4-door site has none. False for it
+  there. Keep.
 
 ## Step 5. Search shelf
 
@@ -115,7 +117,7 @@ than 10 doors.
     "trigger": "a retailer starts fining late deliveries",
     "people": "site leads at cold stores with 2 to 6 doors",
     "old_routine": "a shared phone line and a whiteboard by the door",
-    "promise": "cuts truck wait at the door to under 20 minutes within the first week",
+    "promise": "cuts truck wait at the door to under 20 minutes within eight weeks",
     "proof_grade": "measured",
     "shelf_phrase": "dock scheduling software",
     "depth": "show",
@@ -127,13 +129,13 @@ than 10 doors.
   "shelf": {"sources": ["site search logs", "budget line on 3 buyer purchase orders", "section name on two listing sites"], "plain_noun_phrase": false},
   "depth_answers": {"noticed_trigger": true, "believes_tool": false, "heard_of_us": false},
   "turn_away_from": ["D3", "D9"],
-  "statement": "Bookdock is the dock scheduling software that cuts truck wait at the door to under 20 minutes within the first week for site leads at cold stores with 2 to 6 doors right after a retailer starts fining late deliveries. Proof: median truck wait fell from 74 to 18 minutes across 9 sites. Not for sites with their own yard team or more than 10 doors."
+  "statement": "Bookdock is the dock scheduling software that cuts truck wait at the door to under 20 minutes within eight weeks for site leads at cold stores with 2 to 6 doors right after a retailer starts fining late deliveries. Proof: median truck wait fell from 74 to 18 minutes across 9 sites. Not for sites with their own yard team or more than 10 doors."
 }
 ```
 
 ## The statement
 
-Bookdock is the dock scheduling software that cuts truck wait at the door to under 20 minutes within the first week
+Bookdock is the dock scheduling software that cuts truck wait at the door to under 20 minutes within eight weeks
 for site leads at cold stores with 2 to 6 doors right after a retailer starts fining late deliveries. Proof: median
 truck wait fell from 74 to 18 minutes across 9 sites. Not for sites with their own yard team or more than 10 doors.
 
@@ -142,8 +144,8 @@ truck wait fell from 74 to 18 minutes across 9 sites. Not for sites with their o
 1. **Is this about me?** Two lines: "A retailer just started fining late deliveries. Your drivers still ring one
    phone and wait by the door."
 2. **Will it work here?** The longest part. Show a driver booking from a text link, the slot board a site lead sees
-   and the wait time falling at a 4-door site. Proof: median wait from 74 to 18 minutes across 9 sites.
-3. **What happens next?** "Send us your door count and your busiest day. Your drivers get links within the week." Say
+   and the wait time falling at one of the 9 sites. Proof: median wait from 74 to 18 minutes across 9 sites.
+3. **What happens next?** "Send us your door count and your busiest day. We show you the first booking link on a call." Say
    plainly that sites with their own yard team or more than 10 doors are better served elsewhere.
 
 ## Checker run

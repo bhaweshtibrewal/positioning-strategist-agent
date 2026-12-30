@@ -4,6 +4,10 @@
 Usage:
     python3 proof_card_check.py card.json [--json] [--scale-max N] [--statement-max N] [--min-deals N]
         [--min-reach N] [--min-sources N]
+    python3 proof_card_check.py guess.json --no-customers [--min-talks N]
+
+--no-customers (or "mode": "talks" in the file) checks a card made before the first deal: talks in place of deals, and
+every field marked as a guess. It never lets a guess look like proof.
 
 Exit codes: 0 = no findings, 1 = findings, 2 = the card could not be read.
 Standard library only. No network. The format is in references/proof-card.md.
@@ -23,7 +27,9 @@ OUTCOMES = {"win", "loss"}
 DEAL_FIELDS = ["trigger", "first_question", "old_routine", "signer", "days_to_close"]
 VAGUE = ["everyone", "anyone", "any business", "all teams", "all sizes", "best", "world-class", "seamless",
          "revolutionary", "next-generation", "cutting-edge", "game-changing", "unlock", "supercharge", "effortless"]
-DEFAULTS = {"scale_max": 5, "statement_max": 75, "min_deals": 12, "min_reach": 50, "min_sources": 3}
+DEFAULTS = {"scale_max": 5, "statement_max": 75, "min_deals": 12, "min_reach": 50, "min_sources": 3, "min_talks": 5}
+TALK_FIELDS = ["who", "trigger", "first_question", "old_routine"]
+GUESS = "guess:"
 
 
 def _has(text: str, phrase: str) -> bool:
@@ -243,6 +249,75 @@ def check_card(doc: dict, scale_max: int = DEFAULTS["scale_max"], statement_max:
     return out
 
 
+def check_talks(doc: dict, min_talks: int = DEFAULTS["min_talks"], statement_max: int = DEFAULTS["statement_max"]) -> list[dict]:
+    """The card before the first customer. Findings as in check_card."""
+    out: list[dict] = []
+
+    def add(field: str, rule: str, message: str) -> None:
+        out.append({"field": field, "rule": rule, "message": message})
+
+    if _blank(doc.get("product")):
+        add("product", "missing", "product is empty")
+    if _list(doc.get("deals")):
+        add("deals", "has-deals", "there are deals in the file: run the check without --no-customers")
+    talks = [t for t in _list(doc.get("talks")) if isinstance(t, dict)]
+    if len(talks) < min_talks:
+        add("talks", "thin-talks", f"{len(talks)} talks; have {min_talks} with people who could buy")
+    counts: dict[str, int] = {}
+    for n, t in enumerate(talks, 1):
+        for key in TALK_FIELDS:
+            if _blank(t.get(key)):
+                add(f"talks/{t.get('id') or n}", f"missing-{key}", f"record the {key.replace('_', ' ')}, or 'Unknown'")
+        trigger = str(t.get("trigger") or "").strip().lower()
+        if trigger and trigger != "unknown":
+            counts[trigger] = counts.get(trigger, 0) + 1
+    lead = str(doc.get("lead_trigger") or "").strip().lower()
+    if not lead:
+        add("lead_trigger", "missing", "name the trigger most talks share")
+    elif counts and counts.get(lead, 0) < max(counts.values()):
+        add("lead_trigger", "lead-not-by-talks", "another trigger came up in more talks")
+
+    card = _obj(doc.get("card"))
+    for key in CARD_FIELDS:
+        value = str(card.get(key) or "").strip()
+        if not value:
+            add(f"card/{key}", "missing", f"{key.replace('_', ' ')} is empty")
+        elif key == "proof_grade":
+            if value.lower() != "guess":
+                add("card/proof_grade", "proof-too-strong", "with no customers the proof grade is 'guess'")
+        elif not value.lower().startswith(GUESS):
+            add(f"card/{key}", "not-marked-guess", "start the field with 'Guess:'")
+    for key in ("people", "promise"):
+        for word in VAGUE:
+            if _has(str(card.get(key) or ""), word):
+                add(f"card/{key}", "vague-word", f"'{word}' says nothing a buyer can check")
+    if re.search(r"\d", str(card.get("promise") or "")):
+        add("card/promise", "number-without-proof", "no number in the promise before someone has measured one")
+    swap = _obj(doc.get("swap_test"))
+    for side in ("rival", "old_routine"):
+        if not isinstance(swap.get(side), bool):
+            add("swap_test", f"missing-{side}", f"swap_test.{side} must be true or false")
+        elif swap[side]:
+            add("swap_test", "swap-fails", f"the promise stays true with the {side.replace('_', ' ')} in its place; drop it")
+    if _blank(doc.get("next_proof")):
+        add("next_proof", "missing", "name the one thing that would turn a guess into proof")
+    statement = str(doc.get("statement") or "").strip()
+    if not statement:
+        add("statement", "missing", "write the statement from the card")
+    else:
+        n = len(re.findall(r"[A-Za-z0-9']+", statement))
+        if n > statement_max:
+            add("statement", "too-long", f"statement has {n} words; keep it to {statement_max}")
+        if not statement.lower().startswith(GUESS):
+            add("statement", "not-marked-guess", "start the statement with 'Guess:'")
+        if "proof: none yet" not in statement.lower():
+            add("statement", "proof-too-strong", "the statement says 'Proof: none yet'")
+        for word in VAGUE:
+            if _has(statement, word):
+                add("statement", "vague-word", f"'{word}' in the statement")
+    return out
+
+
 # Self-setup: project facts from .crew/ (a flag you type wins, then the saved key, then the built-in default).
 CREW_SLUG = "positioning-strategist-agent"
 CREW_KEYS = {'scale_max': ('--scale-max', None), 'statement_max': ('--statement-max', None)}
@@ -302,6 +377,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--min-deals", type=int, default=DEFAULTS["min_deals"])
     ap.add_argument("--min-reach", type=int, default=DEFAULTS["min_reach"])
     ap.add_argument("--min-sources", type=int, default=DEFAULTS["min_sources"])
+    ap.add_argument("--no-customers", action="store_true", help="talks in place of deals, every field marked as a guess")
+    ap.add_argument("--min-talks", type=int, default=DEFAULTS["min_talks"])
     args = ap.parse_args(argv)
     try:
         with open(args.card, encoding="utf-8") as fh:
@@ -311,7 +388,11 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ValueError) as exc:
         print(f"cannot read card: {exc}", file=sys.stderr)
         return 2
-    findings = check_card(doc, args.scale_max, args.statement_max, args.min_deals, args.min_reach, args.min_sources)
+    if args.no_customers or doc.get("mode") == "talks":
+        findings = check_talks(doc, args.min_talks, args.statement_max)
+    else:
+        findings = check_card(doc, args.scale_max, args.statement_max, args.min_deals, args.min_reach,
+                              args.min_sources)
     if args.json:
         print(json.dumps(findings, indent=2))
     else:

@@ -157,3 +157,36 @@ def test_cli_exit_codes():
         good.write_text(json.dumps(s), encoding="utf-8")
         r = run(good)
         assert r.returncode == 1 and json.loads(r.stdout)[0]["rule"] == "turn-away-unsupported"
+
+_guess = (SKILL / "references" / "no-customers-yet.md").read_text(encoding="utf-8")
+TALKS = json.loads(re.search(r"```json\n(.*?)\n```", _guess, re.S).group(1))
+
+
+def talk_rules(**change):
+    return [f["rule"] for f in pcc.check_talks({**copy.deepcopy(TALKS), **change})]
+
+
+def test_card_without_customers_has_no_findings():
+    assert pcc.check_talks(TALKS) == []
+
+
+def test_card_without_customers_never_looks_like_proof():
+    card = TALKS["card"]
+    assert "thin-talks" in talk_rules(talks=TALKS["talks"][:4])
+    assert "not-marked-guess" in talk_rules(card={**card, "people": "site leads"})
+    assert "proof-too-strong" in talk_rules(card={**card, "proof_grade": "measured"})
+    assert "number-without-proof" in talk_rules(card={**card, "promise": "Guess: trucks wait under 20 minutes"})
+    assert "proof-too-strong" in talk_rules(statement=TALKS["statement"].replace("Proof: none yet", "Proof: wait fell"))
+    assert "lead-not-by-talks" in talk_rules(lead_trigger="Opened a second site")
+    assert "missing" in talk_rules(next_proof="")
+    assert "has-deals" in talk_rules(deals=GOOD["deals"])
+    assert pcc.check_talks({})  # an empty file reports, it does not crash
+
+
+def test_no_customers_on_the_command_line():
+    with tempfile.TemporaryDirectory() as tmp:
+        f = pathlib.Path(tmp) / "guess.json"
+        f.write_text(json.dumps(TALKS), encoding="utf-8")
+        assert pcc.main([str(f)]) == 0 and pcc.main([str(f), "--no-customers"]) == 0
+        f.write_text(json.dumps({**TALKS, "mode": ""}), encoding="utf-8")
+        assert pcc.main([str(f)]) == 1  # without the mode it is judged as a full card

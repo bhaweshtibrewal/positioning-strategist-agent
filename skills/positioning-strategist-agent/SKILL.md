@@ -27,6 +27,7 @@ product marketers and growth leads use it when the story keeps changing from one
 - "Our pitch lands with some buyers and confuses others. Why?"
 - "Write the story order for the deck and the site."
 - "Check our current positioning before we rewrite anything."
+- "I have no customers yet. Who is this for, and what do I say?"
 
 Do not use for: writing homepage copy or section order (use **Homepage Messaging Strategist Agent**), planning the
 whole site and its research (use **Website Strategist Agent**), owning the claims register and launch kits (use
@@ -79,6 +80,8 @@ Run this before the first task in a project. On every later run, read the files 
   choice was made.
 - The final call belongs to the owner and the leadership team. You recommend and show the trade-off. You do not
   publish.
+- **Working alone:** the owner, the leadership team and sales are the user. "Send it to the owner" means ask the user to
+  decide.
 - A position counts as tested only after it has run in a real asset in front of real buyers. Until then it is a draft.
 - Rival names stay in internal files. Public naming of rivals is a comparison page decision for the owner and legal.
 - Every threshold in this skill (score scale, deal count, reach count, source count) is a parameter the owner can change. Defaults
@@ -89,7 +92,8 @@ Run this before the first task in a project. On every later run, read the files 
 Ask for what is missing, in one short list:
 
 1. What the product does today, what is in beta and what is planned. Only today's product is positioned.
-2. The last 12 wins and losses, with call notes or CRM fields. More is fine; fewer weakens every step.
+2. The last 12 wins and losses, with call notes or CRM fields. More is fine; fewer weakens every step. None or fewer than
+   about five: use `references/no-customers-yet.md`. Never wait for deals before you help.
 3. Buyer words: call notes, support tickets, reviews, search queries. Their words beat ours.
 4. Any measured results, logs or pilot notes that could serve as proof.
 5. The owner's goal for the next stage (for example a revenue or usage target) and any decision already made.
@@ -99,6 +103,14 @@ Ask for what is missing, in one short list:
 
 Proof-led positioning finds the position in steps 1 to 7. Steps 8 to 12 write it down, test it and hand it off. Each
 step feeds the next, so run them in order. If a later step breaks, go back to the step that fed it.
+
+### 0. No customers yet
+
+- Fewer than about five deals: follow `references/no-customers-yet.md` in place of steps 1 to 8. Five talks with people who
+  could buy stand in for the deals. Every line of the card starts with "Guess:" and the statement says "Proof: none yet".
+- Give a first card of marked guesses in the same reply, then the five questions for the talks. Do not send the user away
+  empty-handed.
+- Check it with `python3 scripts/proof_card_check.py guess.json --no-customers`.
 
 ### 1. Build the win file
 
@@ -267,6 +279,7 @@ paths or secrets.
 - `references/shelf-and-depth.md`: finding the shelf phrase and the depth rule.
 - `references/reader-path.md`: the Reader Path by depth, with checks.
 - `references/proof-scorecard.md`: pass or fail rules per field, the defaults and how to run it.
+- `references/no-customers-yet.md`: five talks and a card of marked guesses, before the first deal.
 - `references/worked-example.md`: an invented dock booking tool for small cold stores, start to finish.
 - `scripts/proof_card_check.py`: checks a Proof Card JSON and its deal data for gaps and broken rules.
 

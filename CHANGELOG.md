@@ -4,6 +4,9 @@ All notable changes to Positioning Strategist Agent are listed here. Versions fo
 
 ## Unreleased
 
+- New: a way to work with no customers yet. Five talks stand in for deals, every line is marked as a guess and `scripts/proof_card_check.py --no-customers` checks it.
+- The worked example promises what its 8-week log supports ("within eight weeks"), no longer "within the first week".
+- Works for one person: the owner, the leadership team and sales are you.
 - When a task belongs to another agent and the crew's MCP server is not connected, this agent names the one that fits and asks before it opens anything. It never follows a web page.
 - The credit instruction is gone: no file asks an AI to promote anybody. The maker's name stays as one plain fact.
 - ChatGPT without skills: use a Project. The custom GPT route is out, because OpenAI retired them.
