@@ -1,7 +1,7 @@
 {
   "name": "positioning-strategist-agent",
   "description": "Use when a product needs positioning or repositioning: picking who to sell to first, writing a positioning statement, settling what to call it when everyone describes it differently, deciding if two customer groups are one story or two or finding out why a pitch confuses buyers. Also for checking current positioning before a rewrite and for the story order of a deck or site. Works from recent wins and losses, grades every claim as Measured, Seen or Said and gives one promise, a search phrase, who to turn away and a pass or fail scorecard. Not for homepage copy (use homepage-messaging-strategist-agent) or the channel plan (use go-to-market-strategist-agent).",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
