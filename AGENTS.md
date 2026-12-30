@@ -17,6 +17,7 @@ the owner.
 ## Files in this repo
 
 - `skills/positioning-strategist-agent/SKILL.md`: the full workflow (the source of truth).
+- `skills/positioning-strategist-agent/references/no-customers-yet.md`: No customers yet.
 - `skills/positioning-strategist-agent/references/proof-card.md`
 - `skills/positioning-strategist-agent/references/shelf-and-depth.md`
 - `skills/positioning-strategist-agent/references/reader-path.md`
