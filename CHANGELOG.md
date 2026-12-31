@@ -2,6 +2,13 @@
 
 All notable changes to Positioning Strategist Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: ten minutes come first. From a homepage and three to five things buyers said you get three lines from three triggers, a test in the open, one pick and the one proof that is missing.
+- New: `scripts/swap_test.py` runs the swap test against the text of the rivals' own pages. It shows which words only you have, which they have too and OPEN GROUND: words two buyers said and no rival's page has. A page that was saved empty is named and never counts as a pass.
+- Changed: the full work with a dozen deals moved word for word into `references/full-workflow.md`. `SKILL.md` is shorter and asks for nothing but the page and the buyers' words. The JSON file for the checker is built by the agent.
+- CI runs the tests.
+
 ## v0.4.0
 
 - New: a way to work with no customers yet. Five talks stand in for deals, every line is marked as a guess and `scripts/proof_card_check.py --no-customers` checks it.

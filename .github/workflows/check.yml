@@ -72,6 +72,9 @@ jobs:
       - name: Run tests (standard library only)
         run: python3 -I tests/run_all.py
 
+      - name: Tests
+        run: python3 -I tests/run_all.py
+
       - name: Secret scan
         run: |
           tarball="$RUNNER_TEMP/gitleaks.tar.gz"

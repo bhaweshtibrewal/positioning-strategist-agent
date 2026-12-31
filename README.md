@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/positioning-strategist-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/positioning-strategist-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -19,9 +19,28 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Positioning Strategist Agent** is a free, open-source AI agent skill. It decides where a product stands before anyone writes a page, with proof-led positioning: a win file of recent deals, trigger clusters that pick who to sell to first by rule, a proof ledger graded Measured, Seen or Said, one promise in the buyer's own unit, the search shelf phrase, how much to explain, a turn-away line, a Proof Card, a Reader Path and a pass or fail scorecard. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Positioning Strategist Agent** is a free, open-source AI agent skill. It decides where a product stands before anyone writes a page. It starts in ten minutes with three lines tested against the rivals' own words. With deals it goes on to proof-led positioning: a win file of recent deals, trigger clusters that pick who to sell to first by rule, a proof ledger graded Measured, Seen or Said, one promise in the buyer's own unit, the search shelf phrase, how much to explain, a turn-away line, a Proof Card, a Reader Path and a pass or fail scorecard. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>Ten minutes: which words of your line are really yours?</h3>
+
+Bring your homepage and a few things buyers said. You get three lines, each from another reason to buy. Then they are tested
+against the text of your rivals' own pages. A captured run on the invented sample, shortened:
+
+```text
+$ python3 swap_test.py lines.txt rival-north.txt rival-harbour.txt --buyers buyers.txt
+1. Bookdock saves cold stores time and makes dock scheduling simple.
+   SWAPS: 0 of 7 words are on no rival's page
+2. Bookdock lets drivers book their own slot by text link, so no retailer fines you for a late truck.
+   YOURS: 6 of 9 words are on no rival's page
+   only you:   slot, text, link, retailer, fines, late
+...
+OPEN GROUND, said by two buyers or more and on no rival's page: fine (2), phone (2)
+```
+
+Open ground is what your buyers talk about and no rival does. Then it picks one line and names the one proof that is missing. The
+script compares words, not meaning. It works in languages that put spaces between words.
 
 <h3>Weak proof never reaches the page</h3>
 
@@ -128,7 +147,7 @@ variable names.
 
 ## How it works
 
-1. The skill is one folder: `skills/positioning-strategist-agent/SKILL.md` plus 5 reference files and a script that load only when a step needs them.
+1. The skill is one folder: `skills/positioning-strategist-agent/SKILL.md` plus 7 reference files and two scripts that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
 4. The skill is plain Markdown: no binary, no background process and no account.
@@ -137,14 +156,12 @@ variable names.
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the user gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers, customers or quotes. A field with no evidence says "Unproven" and names the proof
-  that would settle it.
-- Positioning is a choice with a cost. Every Proof Card names who it turns away. A blank turn-away line means no
-  choice was made.
-- The final call belongs to the owner and the leadership team. You recommend and show the trade-off. You do not
-  publish.
+- Never invent facts, numbers, customers or quotes. A field with no evidence says "Unproven" and names the proof that would
+  settle it.
+- Positioning is a choice with a cost. Every result names who it turns away.
+- What a buyer only said is never a public claim. Public words need something measured or seen.
+- You recommend and show the trade-off. The user decides. You do not publish.
+- A position counts as tested only after real buyers met it in a real page, mail or talk. Until then it is a draft.
 
 </details>
 
@@ -221,7 +238,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Positioning Strategist Agent?
 
-Positioning Strategist Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It decides where a product stands before anyone writes a page, with proof-led positioning: a win file of recent deals, trigger clusters that pick who to sell to first by rule, a proof ledger graded Measured, Seen or Said, one promise in the buyer's own unit, the search shelf phrase, how much to explain, a turn-away line, a Proof Card, a Reader Path and a pass or fail scorecard.
+Positioning Strategist Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It decides where a product stands before anyone writes a page. It starts in ten minutes with three lines tested against the rivals' own words. With deals it goes on to proof-led positioning: a win file of recent deals, trigger clusters that pick who to sell to first by rule, a proof ledger graded Measured, Seen or Said, one promise in the buyer's own unit, the search shelf phrase, how much to explain, a turn-away line, a Proof Card, a Reader Path and a pass or fail scorecard.
 
 ### Is Positioning Strategist Agent a Claude skill?
 
