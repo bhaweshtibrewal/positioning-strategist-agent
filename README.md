@@ -23,25 +23,6 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Ten minutes: which words of your line are really yours?</h3>
-
-Bring your homepage and a few things buyers said. You get three lines, each from another reason to buy. Then they are tested
-against the text of your rivals' own pages. A captured run on the invented sample, shortened:
-
-```text
-$ python3 swap_test.py lines.txt rival-north.txt rival-harbour.txt --buyers buyers.txt
-1. Bookdock saves cold stores time and makes dock scheduling simple.
-   SWAPS: 0 of 7 words are on no rival's page
-2. Bookdock lets drivers book their own slot by text link, so no retailer fines you for a late truck.
-   YOURS: 6 of 9 words are on no rival's page
-   only you:   slot, text, link, retailer, fines, late
-...
-OPEN GROUND, said by two buyers or more and on no rival's page: fine (2), phone (2)
-```
-
-Open ground is what your buyers talk about and no rival does. Then it picks one line and names the one proof that is missing. The
-script compares words, not meaning. It works in languages that put spaces between words.
-
 <h3>Weak proof never reaches the page</h3>
 
 <img align="right" src="assets/row-1.svg" alt="Weak proof never reaches the page: a captured run" width="470">
@@ -110,6 +91,11 @@ python3 ../skills/positioning-strategist-agent/scripts/proof_card_check.py card-
 ```
 
 </details>
+
+## What the script does not do
+
+`swap_test.py` compares words, not meaning. It works in languages that put spaces between words. Open ground is what your buyers talk
+about and no rival does.
 
 ## Quick install
 
