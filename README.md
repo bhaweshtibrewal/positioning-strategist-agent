@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Positioning Strategist Agent: Decides where a product stands before anyone writes a page. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Positioning Strategist Agent: Find the words only you can say, tested on your rivals' own pages. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Positioning Strategist Agent: AI agent skill
 
-<h3>Know who to sell to first, and the one promise you can prove, from your last 12 deals.</h3>
+<h3>Find the words only you can say, tested on your rivals' own pages.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of proof_card_check.py: a draft positioning card with six gaps, then a finished card with none." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of swap_test.py: of three lines for an invented product two fit any rival. One holds six words no rival uses, and two things buyers say are on no rival's page." width="100%"></picture></p>
 
 </div>
 
@@ -84,18 +84,13 @@ wrapped. To repeat them:
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/positioning-strategist-agent
-cd positioning-strategist-agent/examples
-python3 ../skills/positioning-strategist-agent/scripts/proof_card_check.py card-draft.json
-python3 ../skills/positioning-strategist-agent/scripts/proof_card_check.py card.json
+cd positioning-strategist-agent/skills/positioning-strategist-agent/scripts/sample-swap
+python3 ../swap_test.py lines.txt rival-north.txt rival-harbour.txt --buyers buyers.txt | grep -vE "they too|^$"
+cd "$(git rev-parse --show-toplevel)/examples"
 python3 ../skills/positioning-strategist-agent/scripts/proof_card_check.py card-said.json
 ```
 
 </details>
-
-## What the script does not do
-
-`swap_test.py` compares words, not meaning. It works in languages that put spaces between words. Open ground is what your buyers talk
-about and no rival does.
 
 ## Quick install
 
@@ -180,6 +175,16 @@ Write the Reader Path for our lead cluster at Show depth.
 
 Check card/late-fines.json with the card checker and fix the findings.
 ```
+
+</details>
+
+<details>
+<summary><b>What it does not do</b></summary>
+
+## What the script does not do
+
+`swap_test.py` compares words, not meaning. It works in languages that put spaces between words. Open ground is what your buyers talk
+about and no rival does.
 
 </details>
 
