@@ -1,7 +1,7 @@
 {
   "name": "positioning-strategist-agent",
   "description": "Use when a product needs positioning or repositioning: picking who to sell to first, writing a positioning statement, settling what to call it when everyone describes it differently, deciding if two customer groups are one story or two or finding out why a pitch confuses buyers. Also when your line sounds like every rival's, for checking current positioning before a rewrite and for the story order of a deck or site. Starts in ten minutes from your homepage and a few things buyers said: three lines, a script that shows which words the rivals' pages have too, one pick and the proof that is missing. With a dozen deals it works from wins and losses and grades each claim as Measured, Seen or Said. Not for homepage copy (use homepage-messaging-strategist-agent) or the channel plan (use go-to-market-strategist-agent).",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

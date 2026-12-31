@@ -2,6 +2,12 @@
 
 All notable changes to Positioning Strategist Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Positioning Strategist: say what no rival can say". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - New: ten minutes come first. From a homepage and three to five things buyers said you get three lines from three triggers, a test in the open, one pick and the one proof that is missing.
